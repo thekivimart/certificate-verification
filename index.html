@@ -4,684 +4,562 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101d32">
-<title>Certificate Verification | KiViMart</title>
+<meta name="theme-color" content="#101c32">
+<title>Official Certificate Verification | KiViMart</title>
 <meta name="description" content="Official certificate verification portal of KiViMart Enterprises Private Limited.">
 
 <style>
 :root {
-  --navy: #101d32;
-  --navy-light: #192d49;
-  --green: #16834b;
-  --green-dark: #10683b;
-  --green-soft: #eaf7ef;
-  --ink: #172438;
-  --muted: #718096;
-  --line: #e8edf2;
-  --surface: #ffffff;
-  --background: #f4f6f9;
+  --navy:#101c32;
+  --navy2:#1b3150;
+  --green:#16834b;
+  --green2:#0e6b3b;
+  --green-light:#eaf7ef;
+  --ink:#18283e;
+  --muted:#718096;
+  --line:#e8edf3;
+  --bg:#f4f6f9;
+  --white:#fff;
+  --shadow:0 16px 45px rgba(18,38,65,.08);
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Arial, sans-serif;
-  background: var(--background);
-  color: var(--ink);
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
 }
+button,input{font:inherit}
+button{cursor:pointer}
 
-button, input { font: inherit; }
+/* HEADER */
 
-button { -webkit-tap-highlight-color: transparent; }
-
-/* TOP NAVIGATION */
-
-.topbar {
-  height: 76px;
-  padding: 0 max(5%, calc((100% - 1200px)/2));
-  background: var(--navy);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: white;
+.topbar{
+  height:78px;
+  background:#fff;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 max(5%,calc((100% - 1200px)/2));
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  color: white;
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
 }
-
-.brand img {
-  width: 43px;
-  height: 43px;
-  object-fit: contain;
-  border-radius: 8px;
-  background: white;
+.brand img{
+  width:46px;
+  height:46px;
+  object-fit:contain;
 }
-
-.brand-name {
-  font-size: 25px;
-  font-weight: 850;
-  letter-spacing: -1.2px;
+.brand-name{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1.3px;
 }
-
-.brand-name .ki { color: white; }
-.brand-name .mart { color: #5bdd92; }
-
-.brand-name sup {
-  font-size: 10px;
-  margin-left: 2px;
-  vertical-align: top;
+.brand-name .ki{color:var(--navy)}
+.brand-name .mart{color:#16834b}
+.brand-name sup{font-size:10px;vertical-align:top;margin-left:2px}
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#526176;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
 }
-
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #d5deea;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .5px;
-}
-
-.live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4cdb91;
-  box-shadow: 0 0 0 4px #4cdb9120;
+.live-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:#1eaa65;
+  box-shadow:0 0 0 4px #1eaa651c;
 }
 
 /* HERO */
 
-.hero {
+.hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+  padding:72px 20px 112px;
   background:
-    radial-gradient(ellipse at 50% 110%, #29476b 0%, transparent 55%),
-    linear-gradient(125deg, #101d32, #1b3557);
-  color: white;
-  padding: 70px 20px 112px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+    radial-gradient(ellipse at 50% 110%,#2b5276 0%,transparent 58%),
+    linear-gradient(125deg,#101c32,#203b5c);
 }
-
-.hero:before,
-.hero:after {
-  content: "";
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border: 1px solid #ffffff0b;
-  border-radius: 50%;
-  pointer-events: none;
+.hero:before,.hero:after{
+  content:"";
+  position:absolute;
+  width:370px;height:370px;
+  border:1px solid #ffffff12;
+  border-radius:50%;
+  pointer-events:none;
 }
-
-.hero:before {
-  left: -190px;
-  top: -190px;
+.hero:before{left:-210px;top:-230px}
+.hero:after{right:-210px;bottom:-260px}
+.hero-content{position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 17px;
+  border:1px solid #ffffff35;
+  border-radius:50px;
+  background:#ffffff0c;
+  color:#d5e7df;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
 }
-
-.hero:after {
-  right: -190px;
-  bottom: -240px;
+.eyebrow span{color:#6de0a0;font-size:16px}
+.hero h1{
+  font-size:clamp(35px,5vw,52px);
+  letter-spacing:-2px;
+  line-height:1.12;
+  margin:25px 0 15px;
+  font-weight:850;
 }
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid #8297b455;
-  background: #ffffff0a;
-  border-radius: 50px;
-  padding: 9px 16px;
-  color: #d0e6da;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-}
-
-.eyebrow-mark {
-  color: #63db99;
-  font-size: 15px;
-}
-
-.hero h1 {
-  font-size: clamp(34px, 5vw, 49px);
-  letter-spacing: -1.8px;
-  line-height: 1.12;
-  margin: 26px 0 15px;
-  font-weight: 800;
-}
-
-.hero h1 span { color: #65dc99; }
-
-.hero p {
-  max-width: 590px;
-  margin: auto;
-  color: #c0cede;
-  font-size: 15px;
-  line-height: 1.8;
+.hero h1 span{color:#69dfa0}
+.hero p{
+  max-width:620px;
+  margin:auto;
+  color:#c4d1df;
+  font-size:14px;
+  line-height:1.9;
 }
 
 /* SEARCH */
 
-.search-wrap {
-  width: min(730px, calc(100% - 36px));
-  margin: -57px auto 0;
-  position: relative;
-  z-index: 2;
+.search-wrap{
+  width:min(760px,calc(100% - 36px));
+  margin:-58px auto 0;
+  position:relative;
+  z-index:3;
 }
-
-.search-card {
-  background: white;
-  border: 1px solid #e7ebf1;
-  border-radius: 15px;
-  padding: 29px;
-  box-shadow: 0 16px 45px #10223c15;
+.search-card{
+  background:white;
+  border:1px solid #e5eaf0;
+  border-radius:16px;
+  padding:28px;
+  box-shadow:var(--shadow);
 }
-
-.search-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 17px;
+.search-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px;
 }
-
-.search-title {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--ink);
+.search-heading strong{font-size:15px}
+.search-heading small{font-size:11px;color:var(--muted)}
+.search-box{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:5px;
+  border:1px solid #dce3eb;
+  border-radius:10px;
+  transition:.2s;
 }
-
-.search-subtitle {
-  font-size: 11px;
-  color: var(--muted);
+.search-box:focus-within{
+  border-color:var(--green);
+  box-shadow:0 0 0 4px #16834b13;
 }
-
-.search-input-wrap {
-  display: flex;
-  border: 1px solid #dce3eb;
-  border-radius: 9px;
-  padding: 5px;
-  transition: .2s;
-  background: white;
+.search-symbol{
+  width:43px;
+  text-align:center;
+  font-size:22px;
+  color:#8290a2;
 }
-
-.search-input-wrap:focus-within {
-  border-color: var(--green);
-  box-shadow: 0 0 0 4px #16834b13;
+.search-box input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:0;
+  padding:13px 4px;
+  color:var(--ink);
+  font-size:13px;
+  background:transparent;
 }
-
-.search-icon {
-  width: 48px;
-  display: grid;
-  place-items: center;
-  color: #8290a2;
-  font-size: 21px;
+.search-box input::placeholder{color:#a1adba}
+.search-btn{
+  border:0;
+  border-radius:7px;
+  padding:14px 22px;
+  color:white;
+  background:var(--green);
+  font-size:12px;
+  font-weight:800;
+  transition:.2s;
 }
-
-.search-input-wrap input {
-  flex: 1;
-  min-width: 0;
-  border: none;
-  outline: none;
-  color: var(--ink);
-  padding: 12px 5px;
-  font-size: 14px;
-  background: transparent;
+.search-btn:hover{background:var(--green2);transform:translateY(-1px)}
+.search-foot{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:15px;
+  color:#8491a1;
+  font-size:10px;
 }
-
-.search-input-wrap input::placeholder {
-  color: #a2adba;
-}
-
-.search-btn {
-  border: 0;
-  border-radius: 7px;
-  padding: 0 23px;
-  color: white;
-  background: var(--green);
-  font-size: 13px;
-  font-weight: 750;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.search-btn:hover {
-  background: var(--green-dark);
-  transform: translateY(-1px);
-}
-
-.search-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 15px;
-  color: #8290a0;
-  font-size: 11px;
-}
-
-.search-bottom span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-#message {
-  display: none;
-  margin-top: 16px;
-  padding: 13px 15px;
-  border-radius: 8px;
-  font-size: 13px;
-  line-height: 1.6;
+#message{
+  display:none;
+  margin-top:15px;
+  padding:13px 15px;
+  border-radius:8px;
+  font-size:12px;
+  line-height:1.6;
 }
 
 /* RESULT */
 
-.result-area {
-  display: none;
-  width: min(850px, calc(100% - 36px));
-  margin: 38px auto 0;
-  animation: enter .4s ease;
+.result-area{
+  display:none;
+  width:min(900px,calc(100% - 36px));
+  margin:42px auto 0;
+  animation:appear .4s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.result-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:15px;
+}
+.result-heading h2{font-size:19px;margin:0;letter-spacing:-.5px}
+.result-heading small{color:var(--muted);font-size:11px}
+.result-card{
+  background:white;
+  border:1px solid #e3e9ef;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 12px 36px #152b4810;
+}
+.result-top{
+  padding:20px 26px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px;
+  background:#fbfcfd;
+  border-bottom:1px solid var(--line);
+}
+.record-label{display:flex;align-items:center;gap:12px}
+.record-icon{
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border-radius:11px;
+  background:#edf2f8;
+  color:var(--navy);
+  font-size:20px;
+}
+.record-label strong{display:block;font-size:13px}
+.record-label small{
+  display:block;margin-top:4px;
+  color:var(--muted);font-size:10px;
+}
+.verified-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 15px;
+  border-radius:50px;
+  color:#116c3b;
+  background:#eaf7ef;
+  border:1px solid #c9ead5;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.6px;
+}
+.check-circle{
+  display:grid;place-items:center;
+  width:19px;height:19px;
+  border-radius:50%;
+  background:#16834b;color:white;
+  font-size:12px;
 }
 
-@keyframes enter {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+/* PROFILE */
+
+.result-body{padding:30px}
+.profile-section{
+  display:flex;
+  align-items:center;
+  gap:21px;
+  padding-bottom:27px;
+  border-bottom:1px solid var(--line);
 }
-
-.result-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 15px;
+.profile-photo-wrap{
+  position:relative;
+  width:100px;
+  height:100px;
+  flex-shrink:0;
 }
-
-.result-heading h2 {
-  font-size: 19px;
-  margin: 0;
-  letter-spacing: -.4px;
+.profile-photo{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:17px;
+  object-fit:cover;
+  border:3px solid white;
+  box-shadow:0 3px 16px #12243b20;
+  background:#e9eff7;
 }
-
-.result-heading small {
-  color: var(--muted);
-  font-size: 11px;
+.profile-initials{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  border-radius:17px;
+  background:linear-gradient(145deg,#eaf0f8,#d8e5f3);
+  color:var(--navy);
+  font-size:28px;
+  font-weight:900;
+  border:3px solid white;
+  box-shadow:0 3px 16px #12243b20;
 }
-
-.result-card {
-  background: white;
-  border: 1px solid #e4eaf0;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 0 8px 32px #142b4810;
+.profile-initials.hidden{display:none}
+.profile-info{min-width:0}
+.profile-info h3{
+  margin:0 0 6px;
+  font-size:25px;
+  letter-spacing:-.8px;
+  color:#18283e;
 }
-
-.result-top {
-  padding: 20px 25px;
-  border-bottom: 1px solid var(--line);
-  background: #fbfcfd;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
+.profile-info p{
+  margin:0;
+  color:#65758a;
+  font-size:14px;
 }
-
-.result-top-label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.result-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #edf2f8;
-  display: grid;
-  place-items: center;
-  color: var(--navy);
-  font-size: 19px;
-}
-
-.result-top-label strong {
-  display: block;
-  font-size: 14px;
-}
-
-.result-top-label small {
-  display: block;
-  margin-top: 4px;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.verified-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 15px;
-  border-radius: 50px;
-  background: var(--green-soft);
-  color: #117440;
-  border: 1px solid #cdebd8;
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: .35px;
-}
-
-.check-circle {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--green);
-  color: white;
-  font-size: 11px;
-}
-
-/* CERTIFICATE HOLDER */
-
-.result-body {
-  padding: 29px;
-}
-
-.holder {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 26px;
-  border-bottom: 1px solid var(--line);
-}
-
-.avatar {
-  width: 66px;
-  height: 66px;
-  border-radius: 14px;
-  background: linear-gradient(145deg, #e8eff8, #dce8f5);
-  display: grid;
-  place-items: center;
-  color: var(--navy);
-  font-size: 22px;
-  font-weight: 850;
-  flex-shrink: 0;
-}
-
-.holder h3 {
-  font-size: 24px;
-  letter-spacing: -.7px;
-  margin: 0 0 6px;
-}
-
-.holder p {
-  margin: 0;
-  color: #66768a;
-  font-size: 14px;
-}
-
-.role-tag {
-  display: inline-block;
-  margin-top: 9px;
-  padding: 5px 10px;
-  background: #f1f5f9;
-  border-radius: 5px;
-  color: #45566d;
-  font-size: 11px;
-  font-weight: 700;
+.role-tag{
+  display:inline-block;
+  margin-top:10px;
+  padding:6px 10px;
+  border-radius:5px;
+  background:#f0f4f8;
+  color:#465970;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.7px;
 }
 
 /* DETAILS */
 
-.details-heading {
-  margin: 25px 0 20px;
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #8996a5;
-  font-weight: 800;
+.section-heading{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:27px 0 20px;
+  color:#728197;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+}
+.section-heading:after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+.details-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px 35px;
+}
+.detail small{
+  display:block;
+  margin-bottom:7px;
+  color:#8793a3;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+.detail strong{
+  display:block;
+  color:#27384e;
+  font-size:13px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
 
-.details-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 26px 35px;
+/* VERIFICATION PANEL */
+
+.verification-panel{
+  margin-top:30px;
+  padding:19px;
+  display:flex;
+  align-items:flex-start;
+  gap:13px;
+  border:1px solid #d2ebdc;
+  border-radius:10px;
+  background:linear-gradient(110deg,#f0faf4,#f8fcf9);
 }
-
-.detail small {
-  display: block;
-  color: #8491a1;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: .8px;
-  text-transform: uppercase;
-  margin-bottom: 8px;
+.verification-icon{
+  display:grid;
+  place-items:center;
+  width:31px;height:31px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#16834b;
+  color:white;
+  font-weight:900;
 }
-
-.detail strong {
-  font-size: 14px;
-  line-height: 1.5;
-  color: #26364b;
-  overflow-wrap: anywhere;
+.verification-panel strong{
+  display:block;
+  color:#176c40;
+  font-size:13px;
+  margin-bottom:5px;
 }
-
-/* CONFIRMATION */
-
-.confirmation {
-  margin-top: 29px;
-  padding: 17px;
-  border: 1px solid #d5ecde;
-  background: #f2faf5;
-  border-radius: 9px;
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+.verification-panel p{
+  margin:0;
+  color:#587663;
+  font-size:11px;
+  line-height:1.8;
 }
-
-.confirmation-symbol {
-  color: var(--green);
-  font-size: 20px;
-  font-weight: 800;
+.action-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:23px;
 }
-
-.confirmation strong {
-  display: block;
-  font-size: 13px;
-  color: #1b7041;
-  margin-bottom: 5px;
+.action-btn{
+  padding:12px 16px;
+  border:1px solid #dce3eb;
+  border-radius:7px;
+  background:white;
+  color:#27374d;
+  font-size:11px;
+  font-weight:800;
 }
-
-.confirmation p {
-  margin: 0;
-  color: #557562;
-  font-size: 12px;
-  line-height: 1.7;
+.action-btn:hover{background:#f5f7fa}
+.action-btn.primary{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:white;
 }
-
-/* BUTTONS */
-
-.action-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 23px;
-}
-
-.action-btn {
-  padding: 12px 17px;
-  border: 1px solid #dfe5ec;
-  background: white;
-  border-radius: 7px;
-  font-size: 12px;
-  font-weight: 750;
-  color: #27374d;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.action-btn:hover {
-  background: #f5f7fa;
-  border-color: #cbd5e1;
-}
-
-.action-btn.primary {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: white;
-}
-
-.action-btn.primary:hover {
-  background: #203c60;
-}
+.action-btn.primary:hover{background:#203d61}
 
 /* TRUST SECTION */
 
-.trust-section {
-  width: min(1050px, calc(100% - 36px));
-  margin: 70px auto;
+.trust-section{
+  width:min(1050px,calc(100% - 36px));
+  margin:72px auto;
 }
-
-.trust-title {
-  text-align: center;
-  margin-bottom: 28px;
+.trust-heading{text-align:center;margin-bottom:28px}
+.trust-heading h2{
+  margin:0 0 9px;
+  font-size:23px;
+  letter-spacing:-.6px;
 }
-
-.trust-title h2 {
-  font-size: 22px;
-  letter-spacing: -.6px;
-  margin: 0 0 9px;
+.trust-heading p{margin:0;color:var(--muted);font-size:12px}
+.trust-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
 }
-
-.trust-title p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0;
+.trust-card{
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:white;
+  transition:.2s;
 }
-
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+.trust-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px #142b480c;
 }
-
-.trust-card {
-  padding: 25px;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  transition: .25s;
+.trust-icon{
+  display:grid;place-items:center;
+  width:43px;height:43px;
+  border-radius:11px;
+  background:#eaf6ef;
+  color:var(--green);
+  font-size:19px;
+  margin-bottom:16px;
 }
-
-.trust-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 30px #142b480c;
-}
-
-.trust-icon {
-  height: 45px;
-  width: 45px;
-  border-radius: 11px;
-  background: #eaf6ef;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  color: var(--green);
-  margin-bottom: 17px;
-}
-
-.trust-card h3 {
-  font-size: 14px;
-  margin: 0 0 9px;
-}
-
-.trust-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 0;
+.trust-card h3{font-size:13px;margin:0 0 8px}
+.trust-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
 }
 
 /* FOOTER */
 
-.footer {
-  background: #101d32;
-  color: #b9c6d7;
-  padding: 38px 20px;
-  text-align: center;
-  font-size: 11px;
-  line-height: 2;
+.footer{
+  padding:39px 20px;
+  text-align:center;
+  background:#101c32;
+  color:#b9c6d7;
+  font-size:10px;
+  line-height:2;
 }
-
-.footer-brand {
-  font-size: 19px;
-  font-weight: 850;
-  color: white;
-  letter-spacing: -.6px;
+.footer-brand{
+  color:white;
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:-.8px;
 }
-
-.footer-brand span { color: #5bdd92; }
-
-.footer-divider {
-  width: min(750px, 90%);
-  height: 1px;
-  background: #ffffff20;
-  margin: 22px auto;
+.footer-brand span{color:#5bdd92}
+.footer-brand sup{font-size:9px}
+.footer-company{
+  color:white;
+  font-weight:800;
+  font-size:12px;
 }
+.footer-line{
+  width:min(720px,90%);
+  height:1px;
+  background:#ffffff20;
+  margin:20px auto;
+}
+.footer strong{color:white}
 
-.footer strong { color: white; }
+/* MOBILE */
 
-@media(max-width:650px) {
-  .topbar {
-    padding: 0 17px;
-    height: 68px;
+@media(max-width:650px){
+  .topbar{height:68px;padding:0 16px}
+  .brand-name{font-size:22px}
+  .brand img{width:39px;height:39px}
+  .header-right{font-size:8px;letter-spacing:.5px}
+  .hero{padding:53px 19px 91px}
+  .hero h1{letter-spacing:-1px}
+  .search-card{padding:19px}
+  .search-heading{align-items:flex-start;flex-direction:column}
+  .search-box{flex-wrap:wrap}
+  .search-box input{width:calc(100% - 55px)}
+  .search-btn{width:100%;margin-top:4px}
+  .result-body{padding:20px}
+  .result-top{padding:16px}
+  .profile-section{gap:14px}
+  .profile-photo-wrap{width:78px;height:78px}
+  .profile-info h3{font-size:20px}
+  .profile-info p{font-size:12px}
+  .details-grid{grid-template-columns:1fr;gap:19px}
+  .trust-grid{grid-template-columns:1fr}
+  .trust-section{margin:50px auto}
+  .result-heading h2{font-size:17px}
+}
+@media print{
+  body{background:white}
+  .topbar,.hero,.search-wrap,.trust-section,.footer,.action-row{
+    display:none!important;
   }
-
-  .brand-name { font-size: 21px; }
-  .brand img { width: 38px; height: 38px; }
-  .nav-right { font-size: 9px; gap: 7px; }
-
-  .hero { padding: 52px 19px 90px; }
-  .hero h1 { letter-spacing: -1px; }
-
-  .search-card { padding: 20px; }
-  .search-top { align-items: flex-start; flex-direction: column; }
-  .search-input-wrap { flex-wrap: wrap; }
-  .search-input-wrap input { width: calc(100% - 55px); }
-  .search-btn { width: 100%; padding: 14px; margin-top: 4px; }
-
-  .result-body { padding: 20px; }
-  .result-top { padding: 17px; }
-  .holder h3 { font-size: 20px; }
-
-  .details-grid { grid-template-columns: 1fr; gap: 19px; }
-
-  .trust-grid { grid-template-columns: 1fr; }
-  .trust-section { margin: 50px auto; }
-}
-
-@media print {
-  body { background: white; }
-  .topbar, .hero, .search-wrap,
-  .trust-section, .footer, .action-row {
-    display: none !important;
-  }
-  .result-area {
-    display: block !important;
-    margin: 0;
-    width: 100%;
-  }
-  .result-card { box-shadow: none; }
+  .result-area{display:block!important;width:100%;margin:0}
+  .result-card{box-shadow:none}
 }
 </style>
 </head>
@@ -690,50 +568,47 @@ button { -webkit-tap-highlight-color: transparent; }
 
 <header class="topbar">
   <a class="brand" href="#">
-   
-<img
-  src="assets/kivimart-logo.png"
-  alt="KiViMart Logo"
-  width="43"
-  height="43"
-  style="object-fit:contain;"
->
+    <img
+      src="assets/kivimart-logo.png"
+      alt="KiViMart Logo"
+      onerror="this.onerror=null;this.src='kivimart-logo.webp';"
+    >
     <div class="brand-name">
       <span class="ki">KiVi</span><span class="mart">Mart</span><sup>™</sup>
     </div>
   </a>
 
-  <div class="nav-right">
+  <div class="header-right">
     <span class="live-dot"></span>
     OFFICIAL VERIFICATION PORTAL
   </div>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">
-    <span class="eyebrow-mark">✓</span>
-    Corporate certificate services
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span>✓</span> Corporate certificate services
+    </div>
+
+    <h1>Certificate <span>Verification</span></h1>
+
+    <p>
+      Welcome to the official certificate verification portal of
+      KiViMart Enterprises Private Limited. Enter your unique
+      certificate reference number to access its record.
+    </p>
   </div>
-
-  <h1>Certificate <span>Verification</span></h1>
-
-  <p>
-    A dedicated verification portal for certificates issued by
-    KiViMart Enterprises Private Limited. Enter your unique
-    certificate reference number to view its record.
-  </p>
 </section>
 
 <section class="search-wrap">
   <div class="search-card">
-
-    <div class="search-top">
-      <div class="search-title">Find your certificate</div>
-      <div class="search-subtitle">Secure reference-based lookup</div>
+    <div class="search-heading">
+      <strong>Find your certificate</strong>
+      <small>Certificate reference lookup</small>
     </div>
 
-    <div class="search-input-wrap">
-      <div class="search-icon">⌕</div>
+    <div class="search-box">
+      <div class="search-symbol">⌕</div>
 
       <input
         id="certificateId"
@@ -748,9 +623,9 @@ button { -webkit-tap-highlight-color: transparent; }
       </button>
     </div>
 
-    <div class="search-bottom">
+    <div class="search-foot">
       <span>✓ Unique certificate reference</span>
-      <span>⌑ Official company portal</span>
+      <span>⌑ KiViMart official portal</span>
     </div>
 
     <div id="message" role="status" aria-live="polite"></div>
@@ -767,8 +642,8 @@ button { -webkit-tap-highlight-color: transparent; }
   <div class="result-card">
 
     <div class="result-top">
-      <div class="result-top-label">
-        <div class="result-icon">▤</div>
+      <div class="record-label">
+        <div class="record-icon">▤</div>
         <div>
           <strong>Certificate record</strong>
           <small>KiViMart Enterprises Private Limited</small>
@@ -783,16 +658,25 @@ button { -webkit-tap-highlight-color: transparent; }
 
     <div class="result-body">
 
-      <div class="holder">
-        <div class="avatar" id="avatar">SG</div>
-        <div>
+      <div class="profile-section">
+
+        <div class="profile-photo-wrap">
+          <img id="profilePhoto" class="profile-photo"
+               src="" alt="Certificate holder profile photo"
+               style="display:none">
+
+          <div class="profile-initials" id="avatar">SG</div>
+        </div>
+
+        <div class="profile-info">
           <h3 id="holderName">Shivam Gupta</h3>
           <p id="holderRole">Frontend Developer Intern</p>
-          <span class="role-tag">INTERNSHIP CERTIFICATE</span>
+          <span class="role-tag" id="roleTag">INTERNSHIP CERTIFICATE</span>
         </div>
+
       </div>
 
-      <div class="details-heading">Certificate information</div>
+      <div class="section-heading">Certificate information</div>
 
       <div class="details-grid">
 
@@ -808,12 +692,12 @@ button { -webkit-tap-highlight-color: transparent; }
 
         <div class="detail">
           <small>Certificate category</small>
-          <strong id="certificateType">Internship Certificate</strong>
+          <strong id="certificateType"></strong>
         </div>
 
         <div class="detail">
           <small>Certificate period</small>
-          <strong id="certificatePeriod">As stated on the issued certificate</strong>
+          <strong id="certificatePeriod"></strong>
         </div>
 
         <div class="detail">
@@ -823,26 +707,22 @@ button { -webkit-tap-highlight-color: transparent; }
 
         <div class="detail">
           <small>Verification status</small>
-          <strong id="statusText">Verified · Valid</strong>
+          <strong id="statusText"></strong>
         </div>
 
       </div>
 
-      <div class="confirmation">
-        <div class="confirmation-symbol">✓</div>
+      <div class="verification-panel">
+        <div class="verification-icon" id="verificationIcon">✓</div>
         <div>
-          <strong>Certificate marked as verified</strong>
-          <p id="confirmationNote">
-            This certificate reference is designated as valid by
-            KiViMart Enterprises Private Limited. For formal
-            confirmation, contact the issuing organisation.
-          </p>
+          <strong id="confirmationTitle">Certificate marked as verified</strong>
+          <p id="confirmationNote"></p>
         </div>
       </div>
 
       <div class="action-row">
         <button class="action-btn primary" onclick="window.print()">
-          Print certificate result
+          Print verification result
         </button>
 
         <button class="action-btn" onclick="copyReference()">
@@ -859,10 +739,9 @@ button { -webkit-tap-highlight-color: transparent; }
 </section>
 
 <section class="trust-section">
-
-  <div class="trust-title">
-    <h2>Certificate verification, made simple</h2>
-    <p>A professional certificate information portal by KiViMart.</p>
+  <div class="trust-heading">
+    <h2>Professional credentials. Transparent verification.</h2>
+    <p>A dedicated certificate information portal by KiViMart.</p>
   </div>
 
   <div class="trust-grid">
@@ -871,17 +750,17 @@ button { -webkit-tap-highlight-color: transparent; }
       <div class="trust-icon">✓</div>
       <h3>Certificate records</h3>
       <p>
-        Use the unique reference number printed on your
-        certificate to locate its corresponding record.
+        Use the unique reference number printed on your certificate
+        to locate its corresponding record.
       </p>
     </div>
 
     <div class="trust-card">
       <div class="trust-icon">⌕</div>
-      <h3>Easy verification lookup</h3>
+      <h3>Simple verification</h3>
       <p>
-        A simple reference-based search experience with
-        clear and structured certificate information.
+        Find certificate information through a clear and
+        structured reference-based lookup.
       </p>
     </div>
 
@@ -889,8 +768,8 @@ button { -webkit-tap-highlight-color: transparent; }
       <div class="trust-icon">▣</div>
       <h3>Issuer information</h3>
       <p>
-        Certificate holders can contact KiViMart Enterprises
-        Private Limited for additional confirmation.
+        Contact KiViMart Enterprises Private Limited for
+        additional confirmation about an issued certificate.
       </p>
     </div>
 
@@ -902,20 +781,17 @@ button { -webkit-tap-highlight-color: transparent; }
     KiVi<span>Mart</span><sup>™</sup>
   </div>
 
-  <strong>KiViMart Enterprises Private Limited</strong>
-
-  <br>
+  <div class="footer-company">
+    KiViMart Enterprises Private Limited
+  </div>
 
   India's leading B2B AI powered marketplace
 
-  <div class="footer-divider"></div>
+  <div class="footer-line"></div>
 
   CIN: U46909UP2025PTC234353
-
   <br>
-
   Official Certificate Verification Portal
-
   <br><br>
 
   © <span id="year"></span> KiViMart Enterprises Private Limited.
@@ -923,59 +799,108 @@ button { -webkit-tap-highlight-color: transparent; }
 </footer>
 
 <script>
+
+/*
+  KIVIMART CERTIFICATE DATABASE
+
+  Add new employees inside this object.
+  Profile photos should be uploaded to the assets folder.
+*/
+
 const CERTIFICATES = {
+
   "KVM-INT-2026-SG001": {
     name: "Shivam Gupta",
     role: "Frontend Developer Intern",
     type: "Internship Certificate",
     period: "As stated on the issued certificate",
+    photo: "assets/shivam-gupta.jpg",
     issuerConfirmed: true
   },
+
   "KVM-INT-2026-RS002": {
     name: "Mrunal konduri",
     role: "Frontend Developer Intern",
     type: "Internship Certificate",
     period: "As stated on the issued certificate",
+    photo: "assets/mrunal-konduri.jpg",
     issuerConfirmed: true
   }
+
 };
 
-function showMessage(message, type) {
-  const box = document.getElementById("message");
+function showMessage(message,type){
 
-  box.style.display = "block";
+  const box=document.getElementById("message");
 
-  const colors = {
-    error: ["#fff0ef", "#b42318"],
-    info: ["#eef5ff", "#24558b"],
-    success: ["#eaf7ef", "#147642"]
+  const colors={
+    error:["#fff0ef","#b42318"],
+    info:["#eef5ff","#24558b"],
+    success:["#eaf7ef","#147642"]
   };
 
-  const selected = colors[type] || colors.info;
+  const selected=colors[type]||colors.info;
 
-  box.style.background = selected[0];
-  box.style.color = selected[1];
-  box.textContent = message;
+  box.style.display="block";
+  box.style.background=selected[0];
+  box.style.color=selected[1];
+  box.textContent=message;
 }
 
-function verifyCertificate() {
-  const input = document.getElementById("certificateId");
-  const id = input.value.trim().toUpperCase();
+function getInitials(name){
+  return name.split(" ")
+    .filter(Boolean)
+    .map(word=>word[0])
+    .join("")
+    .slice(0,2)
+    .toUpperCase();
+}
 
-  const result = document.getElementById("resultArea");
+function loadProfilePhoto(record){
 
-  result.style.display = "none";
-  document.getElementById("message").style.display = "none";
+  const photo=document.getElementById("profilePhoto");
+  const initials=document.getElementById("avatar");
 
-  if (!id) {
-    showMessage("Please enter a certificate reference ID.", "error");
+  initials.textContent=getInitials(record.name);
+  initials.classList.remove("hidden");
+
+  photo.style.display="none";
+  photo.removeAttribute("src");
+
+  if(!record.photo) return;
+
+  photo.onload=function(){
+    photo.style.display="block";
+    initials.classList.add("hidden");
+  };
+
+  photo.onerror=function(){
+    photo.style.display="none";
+    initials.classList.remove("hidden");
+  };
+
+  photo.src=record.photo;
+}
+
+function verifyCertificate(){
+
+  const input=document.getElementById("certificateId");
+  const id=input.value.trim().toUpperCase();
+
+  const result=document.getElementById("resultArea");
+
+  result.style.display="none";
+  document.getElementById("message").style.display="none";
+
+  if(!id){
+    showMessage("Please enter a certificate reference ID.","error");
     input.focus();
     return;
   }
 
-  const record = CERTIFICATES[id];
+  const record=CERTIFICATES[id];
 
-  if (!record) {
+  if(!record){
     showMessage(
       "No matching certificate record was found. Please check the ID or contact KiViMart.",
       "error"
@@ -983,60 +908,97 @@ function verifyCertificate() {
     return;
   }
 
-  document.getElementById("holderName").textContent = record.name;
-  document.getElementById("holderRole").textContent = record.role;
-  document.getElementById("referenceId").textContent = id;
-  document.getElementById("certificateType").textContent = record.type;
-  document.getElementById("certificatePeriod").textContent = record.period;
+  document.getElementById("holderName").textContent=record.name;
+  document.getElementById("holderRole").textContent=record.role;
+  document.getElementById("referenceId").textContent=id;
+  document.getElementById("certificateType").textContent=record.type;
+  document.getElementById("certificatePeriod").textContent=record.period;
 
-  document.getElementById("avatar").textContent =
-    record.name.split(" ").map(word => word[0]).join("").slice(0, 2).toUpperCase();
+  document.getElementById("roleTag").textContent=
+    record.type.toUpperCase();
 
-  const badge = document.getElementById("statusBadge");
-  const statusText = document.getElementById("statusText");
-  const note = document.getElementById("confirmationNote");
+  loadProfilePhoto(record);
 
-  if (record.issuerConfirmed === true) {
-    badge.innerHTML = '<span class="check-circle">✓</span> VERIFIED · VALID';
-    statusText.textContent = "Verified · Valid";
-    note.textContent =
+  const badge=document.getElementById("statusBadge");
+  const statusText=document.getElementById("statusText");
+  const note=document.getElementById("confirmationNote");
+  const title=document.getElementById("confirmationTitle");
+  const icon=document.getElementById("verificationIcon");
+
+  if(record.issuerConfirmed===true){
+
+    badge.innerHTML=
+      '<span class="check-circle">✓</span> VERIFIED · VALID';
+
+    statusText.textContent="Verified · Valid";
+    title.textContent="Certificate marked as verified";
+    icon.textContent="✓";
+
+    note.textContent=
       "This certificate reference is designated as valid by KiViMart Enterprises Private Limited. For formal confirmation, contact the issuing organisation.";
-  } else {
-    badge.innerHTML = "AWAITING CONFIRMATION";
-    statusText.textContent = "Confirmation pending";
-    note.textContent =
-      "Issuer confirmation has not been completed. Please contact KiViMart.";
+
+  }else{
+
+    badge.textContent="AWAITING CONFIRMATION";
+    statusText.textContent="Confirmation pending";
+    title.textContent="Issuer confirmation pending";
+    icon.textContent="!";
+
+    note.textContent=
+      "Issuer confirmation has not been completed. Please contact KiViMart Enterprises Private Limited.";
   }
 
-  result.style.display = "block";
-  result.scrollIntoView({ behavior: "smooth", block: "start" });
+  result.style.display="block";
+
+  result.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
 }
 
-function copyReference() {
-  const id = document.getElementById("referenceId").textContent;
+function copyReference(){
 
-  if (navigator.clipboard && window.isSecureContext) {
+  const id=document.getElementById("referenceId").textContent;
+
+  if(navigator.clipboard && window.isSecureContext){
+
     navigator.clipboard.writeText(id)
-      .then(() => showMessage("Certificate ID copied successfully.", "success"))
-      .catch(() => showMessage("Unable to copy. Please copy the ID manually.", "error"));
-  } else {
-    showMessage("Please select and copy the certificate ID manually.", "info");
+      .then(()=>showMessage(
+        "Certificate ID copied successfully.","success"
+      ))
+      .catch(()=>showMessage(
+        "Unable to copy. Please copy the ID manually.","error"
+      ));
+
+  }else{
+
+    showMessage(
+      "Please select and copy the certificate ID manually.",
+      "info"
+    );
   }
 }
 
-function resetSearch() {
-  document.getElementById("certificateId").value = "";
-  document.getElementById("resultArea").style.display = "none";
-  document.getElementById("message").style.display = "none";
+function resetSearch(){
+
+  document.getElementById("certificateId").value="";
+  document.getElementById("resultArea").style.display="none";
+  document.getElementById("message").style.display="none";
   document.getElementById("certificateId").focus();
 }
 
 document.getElementById("certificateId")
-  .addEventListener("keydown", function(event) {
-    if (event.key === "Enter") verifyCertificate();
+  .addEventListener("keydown",function(event){
+
+    if(event.key==="Enter"){
+      verifyCertificate();
+    }
+
   });
 
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent=
+  new Date().getFullYear();
+
 </script>
 
 </body>
